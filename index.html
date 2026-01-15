@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Quest Log">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#0a0e27">
+    <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAACXBIWXMAAAsTAAALEwEAmpwYAAADWklEQVR4nO3dMU4cQRCFYe8Bco7ABRzBA4SAkCwhJjkCARYBF3AOchJiEhsikJBWI7HCWu/M9HRVd/13pE+7M/X6qXtmZ/cHAAAAAAAAAAAAAAAAAOBbewI8Ax6BB8CL4i2AB+BF8RbAA/CieAvgAXhRvAXwALwo3gJ4AF4UbwE8AC+KtwAegBfFWwAPwIviLYAH4EXxFsAD8KJ4C+ABeAFeFAegC3gBXhQHoAt4AV4UB6ALeAFeFAegC3gBXhQHoAt4AV4UB6ALeAFeFAegC3gBXhQHoAt4AV4UB6ALeJnwtfq0gBfgRXEAuoAX4EVxALqAF+BFcQC6gBfgRXEAuoAX4EVxALqAF+BFcQC6gBfgRXEAuoAX4EVxALqAF+BFcQC6gBfgRXEAuoAX4EVxALqAF+BFcQC6gJetvKr+u1Z/rQVhgJepvlb/Xasv1oIwwMsUXqv/qdWnakEY4GUIL7X6+fW6Vi+rBWGAly28VP/xer3U6pO1IAzwMpSX2r1ea/Xea0EY4GUoL7V7vdbqT68FYYAXL15q97r66LUgDPDixcvRdVWr994LwgAvXrzU/nVVq8/eC8IAL1681Mn1tVY/vBeEAV68eDm5vmr14L0gDPDixctm16fXgjDAixcvXr7nWq3VZ+8FYYCXW+LVyzW1WqvP3gvCAC+3xKuXIetqrd57LwgDvNwSr16GrKu1+ui9IAzwcku8ehm6rtbqvfeCMMDLLfHqZei6Wqt/vReEAV5ujVcvw9fVWv3pvSAM8HJrvHoZvq7W6n/vBWGAl1vj1cvidVWrO+8FYYAXL14Wr6vV+tN7QRjgxYuXxetqrT57LwgDvHjxsnhdrdbqk/eCMMCLFy+L19VqXVdr9dl7QRjgxYuXxetqta7W6rP3gjDAixcvi9fVal2t1SfvBWGAFy9eFq+r1bpaq8/eC8IAL168LF5Xq3W1Vp+9F4QBXrx4Wbyu1upqrT56LwgDvHjxsnhdrdbVWn3yXhAGePHiZfG6Wqurtfrsva4B8OLFy+J1tVpXa/XJe10D4MWLl8XrarWu1uqz97oGwIsXL4vX1WpdrdVn73UNgBcvXhavq7W6Wq2PXgvCAC9evCxeV6t1tVafvNc1AF68eFm8rlbrar9QAwAAAAAAAAAAAAAAAABwM74AsVXDAbdSu/cAAAAASUVORK5CYII=">
+    <title>Quest Log</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        body { font-family: 'Rajdhani', sans-serif; background: #0a0e27; overflow-x: hidden; margin: 0; }
+        .orbitron { font-family: 'Orbitron', sans-serif; }
+        .cyber-grid { background-image: linear-gradient(rgba(0,255,255,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,255,0.03) 1px, transparent 1px); background-size: 50px 50px; animation: gridScroll 20s linear infinite; }
+        @keyframes gridScroll { 100% { background-position: 50px 50px; } }
+        .neon-border { box-shadow: 0 0 5px rgba(0,255,255,0.5), inset 0 0 5px rgba(0,255,255,0.2); border: 1px solid rgba(0,255,255,0.3); }
+        .neon-text { text-shadow: 0 0 10px rgba(0,255,255,0.8), 0 0 20px rgba(0,255,255,0.4); }
+        .glitch { animation: glitch 3s infinite; }
+        @keyframes glitch { 0%, 90%, 100% { transform: translate(0); } 92% { transform: translate(-2px, 2px); } 94% { transform: translate(2px, -2px); } }
+        .modal { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.95); display: flex; align-items: center; justify-content: center; z-index: 1000; animation: fadeIn 0.3s; padding: 20px; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .level-up-content { animation: levelUpPulse 0.6s ease-out; }
+        @keyframes levelUpPulse { 0% { transform: scale(0.5); opacity: 0; } 50% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+        .stat-bar { position: relative; overflow: hidden; }
+        .stat-bar::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(0,255,255,0.4), transparent); animation: shimmer 2s infinite; }
+        @keyframes shimmer { 100% { left: 100%; } }
+        .task-card { transition: all 0.2s; position: relative; }
+        .task-card:active { transform: scale(0.98); }
+        .completed-task { background: rgba(0,255,100,0.05) !important; border-color: rgba(0,255,100,0.4) !important; }
+        .xp-badge { background: linear-gradient(135deg, #ff00ff 0%, #00ffff 100%); animation: xpPulse 2s ease-in-out infinite; }
+        @keyframes xpPulse { 0%, 100% { box-shadow: 0 0 5px rgba(255,0,255,0.5); } 50% { box-shadow: 0 0 15px rgba(0,255,255,0.8); } }
+        .scan-line { position: fixed; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(0,255,255,0.8), transparent); animation: scan 4s linear infinite; pointer-events: none; z-index: 999; }
+        @keyframes scan { 100% { top: 100%; } }
+        .combo-badge { animation: comboBounce 0.5s ease-out; }
+        @keyframes comboBounce { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+        .streak-flame { animation: flameFlicker 1s ease-in-out infinite; }
+        @keyframes flameFlicker { 0%, 100% { opacity: 1; transform: translateY(0); } 50% { opacity: 0.8; transform: translateY(-2px); } }
+        input, select { background: rgba(0,0,0,0.6); border: 1px solid rgba(0,255,255,0.3); color: #00ffff; padding: 10px; font-family: 'Rajdhani', sans-serif; font-size: 16px; width: 100%; }
+        input:focus, select:focus { outline: none; border-color: #00ffff; box-shadow: 0 0 10px rgba(0,255,255,0.5); }
+        .delete-btn { background: rgba(255,0,0,0.2); border: 1px solid rgba(255,0,0,0.5); color: #ff0000; transition: all 0.2s; padding: 8px; font-size: 11px; }
+        .delete-btn:active { background: rgba(255,0,0,0.4); }
+    </style>
+</head>
+<body class="cyber-grid">
+    <div class="scan-line"></div>
+    <div id="app" class="min-h-screen p-4 pb-20"></div>
+    <div id="modal"></div>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+    <script>
+        const V = 'v2.0';
+        const DEF = {
+            Monday: [{time:'07:30',task:'Morning Routine',type:'daily',xp:10},{time:'08:00',task:'Commute Quest',type:'travel',xp:15},{time:'09:30',task:'Data Structures Study',type:'study',xp:30},{time:'11:10',task:'Calculus I Lecture',type:'class',xp:25},{time:'12:10',task:'Lunch',type:'daily',xp:5},{time:'13:00',task:'Calculus Deep Work',type:'study',xp:35},{time:'15:30',task:'Failing Successfully',type:'class',xp:25},{time:'17:00',task:'Data Structures Lecture',type:'class',xp:25},{time:'18:15',task:'Journey Home',type:'travel',xp:15},{time:'21:00',task:'Evening Review',type:'study',xp:20}],
+            Tuesday: [{time:'07:00',task:'Early Bird',type:'daily',xp:15},{time:'07:30',task:'Commute',type:'travel',xp:15},{time:'09:30',task:'Calculus',type:'class',xp:25},{time:'11:00',task:'Office Hours',type:'bonus',xp:40},{time:'12:00',task:'Lunch',type:'daily',xp:5},{time:'13:00',task:'WebAssign',type:'homework',xp:45},{time:'14:00',task:'Martial Arts',type:'class',xp:25},{time:'16:00',task:'DS Practice',type:'study',xp:35},{time:'17:30',task:'Journey Home',type:'travel',xp:15},{time:'19:15',task:'Gym',type:'gym',xp:30}],
+            Wednesday: [{time:'07:30',task:'Morning Routine',type:'daily',xp:10},{time:'08:00',task:'Commute',type:'travel',xp:15},{time:'09:30',task:'FS Prep',type:'study',xp:25},{time:'11:10',task:'Calc Recitation',type:'class',xp:25},{time:'12:00',task:'Lunch',type:'daily',xp:5},{time:'13:00',task:'Calc Marathon',type:'study',xp:40},{time:'15:30',task:'Failing Successfully',type:'class',xp:25},{time:'17:00',task:'DS Lecture',type:'class',xp:25},{time:'18:15',task:'Journey Home',type:'travel',xp:15},{time:'21:00',task:'Notes Review',type:'study',xp:20}],
+            Thursday: [{time:'07:00',task:'Early Bird',type:'daily',xp:15},{time:'07:30',task:'Commute',type:'travel',xp:15},{time:'09:00',task:'Quiz Prep',type:'bonus',xp:35},{time:'09:30',task:'Calc + Quiz',type:'class',xp:50},{time:'11:00',task:'Lunch',type:'daily',xp:5},{time:'12:00',task:'DS Homework',type:'homework',xp:45},{time:'14:00',task:'Martial Arts',type:'class',xp:25},{time:'15:15',task:'Gym',type:'gym',xp:30},{time:'16:00',task:'Team Project',type:'study',xp:25},{time:'17:00',task:'Journey Home',type:'travel',xp:15}],
+            Friday: [{time:'09:00',task:'Sleep In',type:'bonus',xp:20},{time:'10:30',task:'Week Review',type:'study',xp:25},{time:'13:00',task:'Gym',type:'gym',xp:40},{time:'14:30',task:'Calc Practice',type:'study',xp:35},{time:'16:00',task:'DS Tutorials',type:'study',xp:35},{time:'18:00',task:'Free Time',type:'bonus',xp:25}],
+            Saturday: [{time:'09:30',task:'Weekend Start',type:'daily',xp:15},{time:'09:30',task:'Homework Session',type:'homework',xp:60},{time:'13:00',task:'Get Ahead',type:'bonus',xp:40},{time:'15:00',task:'FS Work',type:'study',xp:30},{time:'17:00',task:'Freedom',type:'bonus',xp:20}],
+            Sunday: [{time:'09:30',task:'Planning',type:'daily',xp:20},{time:'11:00',task:'Homework',type:'homework',xp:50},{time:'14:00',task:'Exam Prep',type:'study',xp:40},{time:'16:00',task:'Recovery',type:'gym',xp:25},{time:'17:00',task:'Meal Prep',type:'bonus',xp:15}]
+        };
+
+        let S = {
+            view: 'dashboard',
+            day: 'Monday',
+            done: JSON.parse(localStorage.getItem('done_'+V) || '{}'),
+            sched: JSON.parse(localStorage.getItem('sched_'+V) || JSON.stringify(DEF)),
+            stats: JSON.parse(localStorage.getItem('stats_'+V) || JSON.stringify({lvl:1,xp:0,next:100,combo:0,max:0,tot:0,today:0,date:null}))
+        };
+
+        function save() {
+            localStorage.setItem('done_'+V, JSON.stringify(S.done));
+            localStorage.setItem('sched_'+V, JSON.stringify(S.sched));
+            localStorage.setItem('stats_'+V, JSON.stringify(S.stats));
+        }
+
+        function checkDay() {
+            const t = new Date().toDateString();
+            if (S.stats.date !== t) {
+                S.stats.today = 0;
+                S.stats.combo = 0;
+            }
+        }
+
+        const TC = {class:'border-l-4 border-cyan-400',study:'border-l-4 border-purple-400',homework:'border-l-4 border-orange-400',gym:'border-l-4 border-red-400',bonus:'border-l-4 border-yellow-400',travel:'border-l-4 border-green-400',daily:'border-l-4 border-gray-400'};
+        const TI = {class:'◆',study:'▲',homework:'■',gym:'●',bonus:'★',travel:'►',daily:'▼'};
+
+        function lvlUp(l) {
+            if (typeof confetti !== 'undefined') confetti({particleCount:200,spread:70,origin:{y:0.6}});
+            document.getElementById('modal').innerHTML = `<div class="modal" onclick="this.remove()"><div class="level-up-content text-center px-8"><div class="orbitron text-8xl font-black mb-4 neon-text glitch" style="color:#00ffff;">LEVEL UP</div><div class="text-6xl font-bold mb-8" style="color:#ff00ff;">LVL ${l}</div><div class="text-2xl mb-8" style="color:#00ffff;">SCHOLAR RANK INCREASED</div><div class="text-lg" style="color:#888;">[TAP TO CONTINUE]</div></div></div>`;
+        }
+
+        function showCombo(c) {
+            const m = ['COMBO!','NICE!','GOOD!','GREAT!','EXCELLENT!','AMAZING!','INCREDIBLE!','LEGENDARY!','UNSTOPPABLE!','GOD MODE!'];
+            document.getElementById('modal').innerHTML = `<div style="position:fixed;top:20px;right:20px;z-index:1001;animation:fadeIn 0.3s"><div class="combo-badge neon-border bg-black px-6 py-4"><div class="orbitron text-4xl font-black neon-text" style="color:#ff00ff;">${c}x COMBO</div><div class="text-sm font-mono" style="color:#00ffff;">${m[Math.min(c-1,m.length-1)]}</div></div></div>`;
+            setTimeout(() => document.getElementById('modal').innerHTML = '', 2000);
+        }
+
+        function tog(d,i) {
+            const k = d+'-'+i;
+            if (!S.done[k]) {
+                const t = S.sched[d][i];
+                const b = Math.floor(t.xp * S.stats.combo * 0.1);
+                S.stats.xp += t.xp + b;
+                S.stats.tot++;
+                S.stats.today++;
+                S.stats.combo++;
+                S.stats.date = new Date().toDateString();
+                if (S.stats.combo > S.stats.max) S.stats.max = S.stats.combo;
+                if (S.stats.combo >= 2) showCombo(S.stats.combo);
+                if (S.stats.xp >= S.stats.next) {
+                    S.stats.lvl++;
+                    S.stats.xp -= S.stats.next;
+                    S.stats.next = S.stats.lvl * 100;
+                    lvlUp(S.stats.lvl);
+                }
+                S.done[k] = true;
+            } else {
+                const t = S.sched[d][i];
+                S.stats.xp = Math.max(0, S.stats.xp - t.xp);
+                S.stats.tot = Math.max(0, S.stats.tot - 1);
+                S.stats.today = Math.max(0, S.stats.today - 1);
+                S.stats.combo = 0;
+                delete S.done[k];
+            }
+            save();
+            draw();
+        }
+
+        function addM() {
+            document.getElementById('modal').innerHTML = `<div class="modal" onclick="if(event.target===this) closeM()"><div class="bg-black neon-border p-6 max-w-md w-full" style="max-height:90vh;overflow-y:auto;"><div class="orbitron text-2xl font-bold mb-4 neon-text" style="color:#00ffff;">CREATE_QUEST</div><div class="space-y-4"><div><label class="font-mono text-sm block mb-2" style="color:#888;">NAME</label><input type="text" id="tN" placeholder="Task..."></div><div><label class="font-mono text-sm block mb-2" style="color:#888;">TIME</label><input type="time" id="tT"></div><div><label class="font-mono text-sm block mb-2" style="color:#888;">TYPE</label><select id="tY"><option value="class">CLASS</option><option value="study">STUDY</option><option value="homework">HOMEWORK</option><option value="gym">GYM</option><option value="bonus">BONUS</option><option value="travel">TRAVEL</option><option value="daily">DAILY</option></select></div><div><label class="font-mono text-sm block mb-2" style="color:#888;">XP</label><input type="number" id="tX" value="25"></div><div><label class="font-mono text-sm block mb-2" style="color:#888;">DAY</label><select id="tD"><option>${S.day}</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select></div><div class="flex gap-2 pt-4"><button onclick="addT()" class="flex-1 neon-border bg-black px-4 py-3 font-mono font-bold" style="color:#00ffff;">[CREATE]</button><button onclick="closeM()" class="flex-1 bg-gray-900 px-4 py-3 font-mono font-bold border border-gray-700" style="color:#666;">[CANCEL]</button></div></div></div></div>`;
+        }
+
+        function addT() {
+            const n = document.getElementById('tN').value;
+            const t = document.getElementById('tT').value;
+            if (!n || !t) { alert('Name and time required!'); return; }
+            const y = document.getElementById('tY').value;
+            const x = parseInt(document.getElementById('tX').value) || 25;
+            const d = document.getElementById('tD').value;
+            S.sched[d].push({time:t,task:n,type:y,xp:x});
+            S.sched[d].sort((a,b) => a.time.localeCompare(b.time));
+            save();
+            closeM();
+            draw();
+        }
+
+        function del(d,i) {
+            if (confirm('Delete?')) {
+                S.sched[d].splice(i,1);
+                save();
+                draw();
+            }
+        }
+
+        function closeM() { document.getElementById('modal').innerHTML = ''; }
+
+        window.tog = tog;
+        window.addM = addM;
+        window.addT = addT;
+        window.del = del;
+        window.closeM = closeM;
+
+        function draw() {
+            checkDay();
+            const p = (S.stats.xp / S.stats.next * 100);
+            
+            let h = `<div class="mb-6"><div class="orbitron text-4xl font-black mb-2 neon-text glitch" style="color:#00ffff;">&gt; QUEST_LOG.EXE</div><div class="text-sm font-mono" style="color:#888;">[SPRING_2026] // ACADEMIC_WARFARE</div></div><div class="bg-black bg-opacity-60 rounded-none p-6 mb-6 neon-border"><div class="flex justify-between mb-6"><div><div class="text-xs font-mono mb-1" style="color:#888;">RANK</div><div class="orbitron text-5xl font-black neon-text" style="color:#00ffff;">LVL ${S.stats.lvl}</div><div class="text-sm font-mono mt-1" style="color:#ff00ff;">SCHOLAR_CLASS_A</div></div><div class="text-right"><div class="text-xs font-mono mb-1" style="color:#888;">XP</div><div class="orbitron text-3xl font-bold" style="color:#00ffff;">${S.stats.xp}</div><div class="text-xs font-mono" style="color:#666;">/${S.stats.next}</div></div></div><div class="mb-6"><div class="flex justify-between text-xs font-mono mb-2" style="color:#888;"><span>PROGRESS</span><span>${p.toFixed(0)}%</span></div><div class="w-full bg-gray-900 h-3 stat-bar" style="border:1px solid rgba(0,255,255,0.3);"><div class="h-full transition-all duration-500" style="width:${p}%;background:linear-gradient(90deg,#00ffff,#ff00ff);"></div></div></div><div class="grid grid-cols-4 gap-2"><div class="bg-black bg-opacity-40 p-3" style="border:1px solid rgba(255,0,255,0.3);"><div class="text-xs font-mono mb-1" style="color:#888;">COMBO</div><div class="orbitron text-xl font-bold ${S.stats.combo>=3?'streak-flame':''}" style="color:#ff00ff;">${S.stats.combo}x</div></div><div class="bg-black bg-opacity-40 p-3" style="border:1px solid rgba(255,100,0,0.3);"><div class="text-xs font-mono mb-1" style="color:#888;">TODAY</div><div class="orbitron text-xl font-bold" style="color:#ff6400;">${S.stats.today}</div></div><div class="bg-black bg-opacity-40 p-3" style="border:1px solid rgba(0,255,100,0.3);"><div class="text-xs font-mono mb-1" style="color:#888;">TOTAL</div><div class="orbitron text-xl font-bold" style="color:#00ff64;">${S.stats.tot}</div></div><div class="bg-black bg-opacity-40 p-3" style="border:1px solid rgba(255,215,0,0.3);"><div class="text-xs font-mono mb-1" style="color:#888;">MAX</div><div class="orbitron text-xl font-bold" style="color:#ffd700;">${S.stats.max}x</div></div></div></div><div class="flex gap-2 mb-6 overflow-x-auto pb-2"><button onclick="S.view='dashboard';draw()" class="px-6 py-3 font-bold ${S.view==='dashboard'?'neon-border bg-black':'bg-gray-900 bg-opacity-60 border border-gray-700'}" style="color:${S.view==='dashboard'?'#00ffff':'#666'};"><span class="font-mono">[QUESTS]</span></button><button onclick="S.view='arsenal';draw()" class="px-6 py-3 font-bold ${S.view==='arsenal'?'neon-border bg-black':'bg-gray-900 bg-opacity-60 border border-gray-700'}" style="color:${S.view==='arsenal'?'#00ffff':'#666'};"><span class="font-mono">[ARSENAL]</span></button></div>`;
+
+            if (S.view === 'dashboard') {
+                h += '<div class="flex gap-2 mb-4 overflow-x-auto pb-2">';
+                ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].forEach(d => {
+                    h += `<button onclick="S.day='${d}';draw()" class="px-4 py-2 font-mono font-bold whitespace-nowrap ${S.day===d?'neon-border bg-black':'bg-gray-900 bg-opacity-60 border border-gray-700'}" style="color:${S.day===d?'#00ffff':'#666'};">${d.substr(0,3).toUpperCase()}</button>`;
+                });
+                h += '</div><button onclick="addM()" class="w-full mb-4 neon-border bg-black px-4 py-3 font-mono font-bold" style="color:#00ffff;">[+ CREATE_NEW_QUEST]</button><div class="space-y-2">';
+                S.sched[S.day].forEach((t,i) => {
+                    const k = S.day+'-'+i;
+                    const d = S.done[k];
+                    h += `<div onclick="tog('${S.day}',${i})" class="task-card ${d?'completed-task':''} bg-black bg-opacity-60 p-4 cursor-pointer ${TC[t.type]||'border-l-4 border-gray-400'}" style="border-top:1px solid rgba(0,255,255,0.1);border-bottom:1px solid rgba(0,255,255,0.1);border-right:1px solid rgba(0,255,255,0.1);"><div class="flex items-center gap-3"><div class="font-mono text-2xl" style="color:${d?'#00ff64':'#00ffff'};">${d?'✓':TI[t.type]||'◆'}</div><div class="flex-1"><div class="flex justify-between items-center mb-1"><div class="font-bold ${d?'line-through':''}" style="color:${d?'#666':'#fff'};">${t.task}</div><div class="xp-badge text-black px-3 py-1 font-mono font-bold text-sm">+${t.xp}</div></div><div class="font-mono text-xs" style="color:#666;">${t.time} // ${t.type.toUpperCase()}</div></div><button onclick="event.stopPropagation();del('${S.day}',${i})" class="delete-btn font-mono">DEL</button></div></div>`;
+                });
+                h += '</div>';
+            } else {
+                h += `<div class="space-y-4"><div class="bg-black bg-opacity-60 p-6" style="border-left:4px solid #00ffff;border-top:1px solid rgba(0,255,255,0.2);"><div class="font-mono text-xl font-bold mb-4" style="color:#00ffff;">// CALCULUS_ARSENAL</div><div class="space-y-2 text-sm" style="color:#ccc;"><div class="font-mono">→ Khan Academy</div><div class="font-mono">→ PatrickJMT</div><div class="font-mono">→ Professor Leonard</div><div class="font-mono">→ Paul's Math Notes</div><div class="font-mono">→ MIT OCW 18.01</div><div class="font-mono">→ CLAS Tutoring</div></div></div><div class="bg-black bg-opacity-60 p-6" style="border-left:4px solid #ff00ff;border-top:1px solid rgba(255,0,255,0.2);"><div class="font-mono text-xl font-bold mb-4" style="color:#ff00ff;">// DATA_STRUCTURES_ARSENAL</div><div class="space-y-2 text-sm" style="color:#ccc;"><div class="font-mono">→ VisuAlgo</div><div class="font-mono">→ GeeksforGeeks</div><div class="font-mono">→ LeetCode</div><div class="font-mono">→ Java Docs</div><div class="font-mono">→ Prof. Xu: MON/WED 1:30-3:30</div></div></div><div class="bg-black bg-opacity-60 p-6" style="border-left:4px solid #ff6400;border-top:1px solid rgba(255,100,0,0.2);"><div class="font-mono text-xl font-bold mb-4" style="color:#ff6400;">// BOSS_ENCOUNTERS</div><div class="space-y-2 text-sm" style="color:#ccc;"><div class="font-mono">▸ FEB 10 - Calc Midterm 1</div><div class="font-mono">▸ MAR 17 - Calc Midterm 2</div><div class="font-mono">▸ APR 14 - Calc Midterm 3</div><div class="font-mono">▸ MAY 04 11:00 - Calc Final</div><div class="font-mono">▸ MAY 04 17:00 - DS Final</div></div></div></div>`;
+            }
+
+            h += `<div class="mt-8 text-center bg-black bg-opacity-60 p-6 neon-border"><div class="font-mono text-sm mb-2" style="color:#888;">[SYSTEM_MESSAGE]</div><div class="orbitron text-lg font-bold mb-2" style="color:#00ffff;">PROGRESS EQUALS POWER</div><div class="font-mono text-xs" style="color:#666;">KEEP_GRINDING // SCHOLAR_PROTOCOL_ACTIVE</div></div>`;
+
+            document.getElementById('app').innerHTML = h;
+        }
+
+        draw();
+    </script>
+</body>
+</html>
